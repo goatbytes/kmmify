@@ -1,0 +1,31 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:io.goatbytes.kmmify////PointingToDeclaration/kmmify/io.goatbytes.kmmify/index.html
+$dokka.location:io.goatbytes.kmmify/Platform///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform/index.html
+$dokka.location:io.goatbytes.kmmify/Platform/Platform/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform/-platform.html
+$dokka.location:io.goatbytes.kmmify/Platform/type/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform/type.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Android///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-android/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Android/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-android/name.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.JS///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-j-s/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.JS/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-j-s/name.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.JVM///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-j-v-m/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.JVM/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-j-v-m/name.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.IOS///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-i-o-s/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.IOS/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-i-o-s/name.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.Linux///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-linux/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.Linux/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-linux/name.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.MacOS///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-mac-o-s/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.MacOS/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-mac-o-s/name.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.TVOS///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-t-v-o-s/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.TVOS/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-t-v-o-s/name.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.WatchOS///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-watch-o-s/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.WatchOS/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-watch-o-s/name.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.Windows///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-windows/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native.Windows/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-windows/name.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Native/Native/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-native/-native.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Wasm///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-wasm/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType.Wasm/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/-wasm/name.html
+$dokka.location:io.goatbytes.kmmify/PlatformType///PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/index.html
+$dokka.location:io.goatbytes.kmmify/PlatformType/name/#/PointingToDeclaration/kmmify/io.goatbytes.kmmify/-platform-type/name.html
+io.goatbytes.kmmify
