@@ -15,78 +15,54 @@
  *
  */
 
-import build.Os
-import org.jetbrains.kotlin.gradle.dsl.JsModuleKind
-import java.net.URL
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
   alias(libs.plugins.kotlin.multiplatform)
-  alias(libs.plugins.android.library)
+  alias(libs.plugins.android.kmp.library)
   alias(libs.plugins.dokka)
+  alias(libs.plugins.kover)
   id("publication.gh-packages")
 }
 
 kotlin {
-  applyDefaultHierarchyTemplate()
+  jvmToolchain(BuildConfig.JDK_VERSION)
 
-  targets.all {
-    compilations.all {
-      kotlinOptions {
-        freeCompilerArgs += listOf(
-          "-Xexpect-actual-classes",
-        )
-      }
-    }
+  @OptIn(ExperimentalAbiValidation::class)
+  abiValidation()
+
+  jvm {
+    compilerOptions.jvmTarget.set(JvmTarget.fromTarget(BuildConfig.JVM_TARGET))
   }
 
-  js(IR) {
-    compilations.all {
-      kotlinOptions {
-        moduleKind = JsModuleKind.MODULE_UMD.kind
-        sourceMap = true
-        metaInfo = true
-      }
-    }
-    nodejs {
-      testTask {
-        useMocha {
-          timeout = "30s"
-        }
-      }
-    }
-    browser {
-      webpackTask {
-        outputDirectory.set(layout.buildDirectory.get().file("dist/js").asFile)
-      }
-    }
-    binaries.executable()
+  android {
+    namespace = BuildConfig.Android.NAMESPACE
+    compileSdk = BuildConfig.Android.COMPILE_SDK
+    minSdk = BuildConfig.Android.MIN_SDK
+    compilerOptions.jvmTarget.set(JvmTarget.fromTarget(BuildConfig.JVM_TARGET))
+    withHostTest {}
   }
 
-  jvm()
-
-  androidTarget {
-    publishLibraryVariants("release")
-    compilations.all {
-      kotlinOptions {
-        jvmTarget = BuildConfig.Android.javaVersion.toString()
-      }
-    }
+  js {
+    browser()
+    nodejs()
+    binaries.library()
   }
 
-  if (Os.isMacOS) {
-    appleTargetsWithFramework(BuildConfig.Apple.FRAMEWORK_NAME)
+  @OptIn(ExperimentalWasmDsl::class)
+  wasmJs {
+    browser()
+    nodejs()
+    binaries.library()
   }
 
-  if (Os.isLinux) {
-    linuxX64("linux") {
-      compilations.getByName("main") {
-        kotlinOptions {
-          // Required for CPointer etc. since Kotlin 1.9.
-          freeCompilerArgs += "-opt-in=kotlinx.cinterop.ExperimentalForeignApi"
-        }
-      }
-    }
-  }
+  appleTargetsWithFramework(BuildConfig.Apple.FRAMEWORK_NAME)
+
+  linuxX64()
+  linuxArm64()
+  mingwX64()
 
   sourceSets {
     commonMain.dependencies {
@@ -96,52 +72,18 @@ kotlin {
       implementation(libs.kotlin.test)
       implementation(libs.kotlinx.coroutines.test)
     }
-    androidMain.dependencies {
-      implementation(libs.kotlin.stdlib)
-    }
-    androidUnitTest.dependencies {
-      implementation(libs.junit)
-      implementation(libs.mockito.core)
-      implementation(libs.kotlinx.coroutines.test)
-    }
-    jsMain.dependencies {
-      implementation(libs.kotlinx.coroutines.core.js)
-    }
-    jsTest.dependencies {
-      implementation(kotlin("test-js"))
-      implementation(libs.kotlinx.coroutines.test)
-    }
-    appleMain.dependencies {
-      implementation(libs.kotlinx.coroutines.core)
-    }
   }
 }
 
-android {
-  namespace = BuildConfig.Android.NAMESPACE
-  compileSdk = BuildConfig.Android.COMPILE_SDK
-  defaultConfig {
-    minSdk = BuildConfig.Android.MIN_SDK
+dokka {
+  moduleName.set(BuildConfig.NAME)
+  dokkaPublications.html {
+    outputDirectory.set(BuildConfig.Dokka.outputDirectory)
   }
-}
-
-tasks.dokkaHtml {
-  outputDirectory.set(BuildConfig.Dokka.outputDirectory)
-  dokkaSourceSets {
-    configureEach {
-      noStdlibLink.set(false)
-      noJdkLink.set(false)
-      externalDocumentationLink {
-        url.set(URL(BuildConfig.Dokka.DOC_LINK))
-        packageListUrl.set(URL(BuildConfig.Dokka.PKG_LIST))
-      }
-      displayName.set(
-        when (val name = displayName.get() ?: name) {
-          "jvm" -> "JVM"
-          "js" -> "JavaScript"
-          else -> name.capitalize()
-        }
-      )
+  dokkaSourceSets.configureEach {
+    externalDocumentationLinks.register("kotlinx.coroutines") {
+      url(BuildConfig.Dokka.DOC_LINK)
+      packageListUrl(BuildConfig.Dokka.PKG_LIST)
     }
   }
 }

@@ -1,0 +1,112 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.goatbytes.kmmify:core>
+final class io.goatbytes.kmmify/Platform { // io.goatbytes.kmmify/Platform|null[0]
+    constructor <init>() // io.goatbytes.kmmify/Platform.<init>|<init>(){}[0]
+
+    final fun type(): io.goatbytes.kmmify/PlatformType // io.goatbytes.kmmify/Platform.type|type(){}[0]
+}
+
+sealed class io.goatbytes.kmmify/PlatformType { // io.goatbytes.kmmify/PlatformType|null[0]
+    abstract val name // io.goatbytes.kmmify/PlatformType.name|{}name[0]
+        abstract fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.name.<get-name>|<get-name>(){}[0]
+
+    abstract class Native : io.goatbytes.kmmify/PlatformType { // io.goatbytes.kmmify/PlatformType.Native|null[0]
+        constructor <init>() // io.goatbytes.kmmify/PlatformType.Native.<init>|<init>(){}[0]
+
+        final object IOS : io.goatbytes.kmmify/PlatformType.Native { // io.goatbytes.kmmify/PlatformType.Native.IOS|null[0]
+            final val name // io.goatbytes.kmmify/PlatformType.Native.IOS.name|{}name[0]
+                final fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.IOS.name.<get-name>|<get-name>(){}[0]
+
+            final fun equals(kotlin/Any?): kotlin/Boolean // io.goatbytes.kmmify/PlatformType.Native.IOS.equals|equals(kotlin.Any?){}[0]
+            final fun hashCode(): kotlin/Int // io.goatbytes.kmmify/PlatformType.Native.IOS.hashCode|hashCode(){}[0]
+            final fun toString(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.IOS.toString|toString(){}[0]
+        }
+
+        final object Linux : io.goatbytes.kmmify/PlatformType.Native { // io.goatbytes.kmmify/PlatformType.Native.Linux|null[0]
+            final val name // io.goatbytes.kmmify/PlatformType.Native.Linux.name|{}name[0]
+                final fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.Linux.name.<get-name>|<get-name>(){}[0]
+
+            final fun equals(kotlin/Any?): kotlin/Boolean // io.goatbytes.kmmify/PlatformType.Native.Linux.equals|equals(kotlin.Any?){}[0]
+            final fun hashCode(): kotlin/Int // io.goatbytes.kmmify/PlatformType.Native.Linux.hashCode|hashCode(){}[0]
+            final fun toString(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.Linux.toString|toString(){}[0]
+        }
+
+        final object MacOS : io.goatbytes.kmmify/PlatformType.Native { // io.goatbytes.kmmify/PlatformType.Native.MacOS|null[0]
+            final val name // io.goatbytes.kmmify/PlatformType.Native.MacOS.name|{}name[0]
+                final fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.MacOS.name.<get-name>|<get-name>(){}[0]
+
+            final fun equals(kotlin/Any?): kotlin/Boolean // io.goatbytes.kmmify/PlatformType.Native.MacOS.equals|equals(kotlin.Any?){}[0]
+            final fun hashCode(): kotlin/Int // io.goatbytes.kmmify/PlatformType.Native.MacOS.hashCode|hashCode(){}[0]
+            final fun toString(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.MacOS.toString|toString(){}[0]
+        }
+
+        final object TVOS : io.goatbytes.kmmify/PlatformType.Native { // io.goatbytes.kmmify/PlatformType.Native.TVOS|null[0]
+            final val name // io.goatbytes.kmmify/PlatformType.Native.TVOS.name|{}name[0]
+                final fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.TVOS.name.<get-name>|<get-name>(){}[0]
+
+            final fun equals(kotlin/Any?): kotlin/Boolean // io.goatbytes.kmmify/PlatformType.Native.TVOS.equals|equals(kotlin.Any?){}[0]
+            final fun hashCode(): kotlin/Int // io.goatbytes.kmmify/PlatformType.Native.TVOS.hashCode|hashCode(){}[0]
+            final fun toString(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.TVOS.toString|toString(){}[0]
+        }
+
+        final object WatchOS : io.goatbytes.kmmify/PlatformType.Native { // io.goatbytes.kmmify/PlatformType.Native.WatchOS|null[0]
+            final val name // io.goatbytes.kmmify/PlatformType.Native.WatchOS.name|{}name[0]
+                final fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.WatchOS.name.<get-name>|<get-name>(){}[0]
+
+            final fun equals(kotlin/Any?): kotlin/Boolean // io.goatbytes.kmmify/PlatformType.Native.WatchOS.equals|equals(kotlin.Any?){}[0]
+            final fun hashCode(): kotlin/Int // io.goatbytes.kmmify/PlatformType.Native.WatchOS.hashCode|hashCode(){}[0]
+            final fun toString(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.WatchOS.toString|toString(){}[0]
+        }
+
+        final object Windows : io.goatbytes.kmmify/PlatformType.Native { // io.goatbytes.kmmify/PlatformType.Native.Windows|null[0]
+            final val name // io.goatbytes.kmmify/PlatformType.Native.Windows.name|{}name[0]
+                final fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.Windows.name.<get-name>|<get-name>(){}[0]
+
+            final fun equals(kotlin/Any?): kotlin/Boolean // io.goatbytes.kmmify/PlatformType.Native.Windows.equals|equals(kotlin.Any?){}[0]
+            final fun hashCode(): kotlin/Int // io.goatbytes.kmmify/PlatformType.Native.Windows.hashCode|hashCode(){}[0]
+            final fun toString(): kotlin/String // io.goatbytes.kmmify/PlatformType.Native.Windows.toString|toString(){}[0]
+        }
+    }
+
+    final object Android : io.goatbytes.kmmify/PlatformType { // io.goatbytes.kmmify/PlatformType.Android|null[0]
+        final val name // io.goatbytes.kmmify/PlatformType.Android.name|{}name[0]
+            final fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.Android.name.<get-name>|<get-name>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.goatbytes.kmmify/PlatformType.Android.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.goatbytes.kmmify/PlatformType.Android.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.goatbytes.kmmify/PlatformType.Android.toString|toString(){}[0]
+    }
+
+    final object JS : io.goatbytes.kmmify/PlatformType { // io.goatbytes.kmmify/PlatformType.JS|null[0]
+        final val name // io.goatbytes.kmmify/PlatformType.JS.name|{}name[0]
+            final fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.JS.name.<get-name>|<get-name>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.goatbytes.kmmify/PlatformType.JS.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.goatbytes.kmmify/PlatformType.JS.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.goatbytes.kmmify/PlatformType.JS.toString|toString(){}[0]
+    }
+
+    final object JVM : io.goatbytes.kmmify/PlatformType { // io.goatbytes.kmmify/PlatformType.JVM|null[0]
+        final val name // io.goatbytes.kmmify/PlatformType.JVM.name|{}name[0]
+            final fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.JVM.name.<get-name>|<get-name>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.goatbytes.kmmify/PlatformType.JVM.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.goatbytes.kmmify/PlatformType.JVM.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.goatbytes.kmmify/PlatformType.JVM.toString|toString(){}[0]
+    }
+
+    final object Wasm : io.goatbytes.kmmify/PlatformType { // io.goatbytes.kmmify/PlatformType.Wasm|null[0]
+        final val name // io.goatbytes.kmmify/PlatformType.Wasm.name|{}name[0]
+            final fun <get-name>(): kotlin/String // io.goatbytes.kmmify/PlatformType.Wasm.name.<get-name>|<get-name>(){}[0]
+
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.goatbytes.kmmify/PlatformType.Wasm.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.goatbytes.kmmify/PlatformType.Wasm.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.goatbytes.kmmify/PlatformType.Wasm.toString|toString(){}[0]
+    }
+}

@@ -19,8 +19,10 @@ comments:
     active: true
   UndocumentedPublicClass:
     active: true
+    excludes: ['**/test/**', '**/*Test/**']
   UndocumentedPublicFunction:
     active: true
+    excludes: ['**/test/**', '**/*Test/**']
 
 # complexity: https://detekt.dev/docs/rules/complexity/
 complexity:

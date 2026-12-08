@@ -1,0 +1,93 @@
+public final class io/goatbytes/kmmify/Platform {
+	public fun <init> ()V
+	public final fun type ()Lio/goatbytes/kmmify/PlatformType;
+}
+
+public abstract class io/goatbytes/kmmify/PlatformType {
+	public abstract fun getName ()Ljava/lang/String;
+}
+
+public final class io/goatbytes/kmmify/PlatformType$Android : io/goatbytes/kmmify/PlatformType {
+	public static final field INSTANCE Lio/goatbytes/kmmify/PlatformType$Android;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/goatbytes/kmmify/PlatformType$JS : io/goatbytes/kmmify/PlatformType {
+	public static final field INSTANCE Lio/goatbytes/kmmify/PlatformType$JS;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/goatbytes/kmmify/PlatformType$JVM : io/goatbytes/kmmify/PlatformType {
+	public static final field INSTANCE Lio/goatbytes/kmmify/PlatformType$JVM;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/goatbytes/kmmify/PlatformType$Native : io/goatbytes/kmmify/PlatformType {
+	public fun <init> ()V
+}
+
+public final class io/goatbytes/kmmify/PlatformType$Native$IOS : io/goatbytes/kmmify/PlatformType$Native {
+	public static final field INSTANCE Lio/goatbytes/kmmify/PlatformType$Native$IOS;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/goatbytes/kmmify/PlatformType$Native$Linux : io/goatbytes/kmmify/PlatformType$Native {
+	public static final field INSTANCE Lio/goatbytes/kmmify/PlatformType$Native$Linux;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/goatbytes/kmmify/PlatformType$Native$MacOS : io/goatbytes/kmmify/PlatformType$Native {
+	public static final field INSTANCE Lio/goatbytes/kmmify/PlatformType$Native$MacOS;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/goatbytes/kmmify/PlatformType$Native$TVOS : io/goatbytes/kmmify/PlatformType$Native {
+	public static final field INSTANCE Lio/goatbytes/kmmify/PlatformType$Native$TVOS;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/goatbytes/kmmify/PlatformType$Native$WatchOS : io/goatbytes/kmmify/PlatformType$Native {
+	public static final field INSTANCE Lio/goatbytes/kmmify/PlatformType$Native$WatchOS;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/goatbytes/kmmify/PlatformType$Native$Windows : io/goatbytes/kmmify/PlatformType$Native {
+	public static final field INSTANCE Lio/goatbytes/kmmify/PlatformType$Native$Windows;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/goatbytes/kmmify/PlatformType$Wasm : io/goatbytes/kmmify/PlatformType {
+	public static final field INSTANCE Lio/goatbytes/kmmify/PlatformType$Wasm;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

@@ -42,6 +42,7 @@ sealed class SigningConfig(
     keyRing = project prop KEYRING,
     password = project prop PASSWORD
   ) {
+    /** Helpers for resolving the release signing credentials. */
     companion object {
 
       /**

@@ -25,7 +25,6 @@ repositories {
 }
 
 dependencies {
-  compileOnly(kotlin("gradle-plugin"))
-  compileOnly(kotlin("gradle-plugin-api"))
-  implementation(libs.nexus.publish)
+  compileOnly(kotlin("gradle-plugin", libs.versions.kotlin.get()))
+  compileOnly(kotlin("gradle-plugin-api", libs.versions.kotlin.get()))
 }
