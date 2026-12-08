@@ -1,6 +1,33 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "schedule:weekly"
+  ],
+  "packageRules": [
+    {
+      "description": "Kotlin, AGP, Gradle and Dokka depend on each other, so they are updated together.",
+      "groupName": "Kotlin toolchain",
+      "matchPackageNames": [
+        "/^org\\.jetbrains\\.kotlin[.:]/",
+        "/^org\\.jetbrains\\.kotlinx\\.kover/",
+        "/^org\\.jetbrains\\.dokka/",
+        "/^com\\.android\\./",
+        "gradle"
+      ]
+    },
+    {
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
+    },
+    {
+      "groupName": "Docs (Python)",
+      "matchManagers": ["pip_requirements"]
+    },
+    {
+      "description": "Automerge patch updates once CI passes.",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    }
   ]
 }

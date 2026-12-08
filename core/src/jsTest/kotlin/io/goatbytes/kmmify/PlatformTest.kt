@@ -23,7 +23,7 @@ import kotlin.test.assertEquals
 class PlatformTest {
 
   @Test
-  fun testPlatformTypeIsJS() {
-    assertEquals(Platform().type(), PlatformType.JS)
+  fun platformTypeIsJS() {
+    assertEquals(PlatformType.JS, Platform().type())
   }
 }

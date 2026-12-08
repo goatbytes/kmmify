@@ -15,7 +15,6 @@
  *
  */
 
-import org.gradle.api.JavaVersion
 import org.gradle.api.Project
 import java.io.File
 import java.time.LocalDateTime
@@ -32,6 +31,12 @@ object BuildConfig {
 
   const val GROUP = "io.goatbytes.kmmify"
   val VERSION by lazy { Version.get(project) }
+
+  /** The JDK toolchain used to compile the project. */
+  const val JDK_VERSION = 17
+
+  /** The JVM bytecode target for the JVM and Android targets. */
+  const val JVM_TARGET = "11"
 
   /**
    * Version Update Instructions:
@@ -90,9 +95,8 @@ object BuildConfig {
    */
   object Android {
     const val NAMESPACE = "$GROUP.android"
-    const val COMPILE_SDK = 34
+    const val COMPILE_SDK = 36
     const val MIN_SDK = 24
-    val javaVersion = JavaVersion.VERSION_1_8
   }
 
   /**
@@ -107,7 +111,7 @@ object BuildConfig {
    */
   object Detekt {
     val CONFIG by lazy { "${project.rootDir}/detekt.yml" }
-    val jvmTarget = JavaVersion.VERSION_1_8.toString()
+    const val jvmTarget = JVM_TARGET
   }
 
   /**

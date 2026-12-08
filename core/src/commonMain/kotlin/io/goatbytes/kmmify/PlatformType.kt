@@ -50,6 +50,13 @@ sealed class PlatformType {
   }
 
   /**
+   * Represents the WebAssembly environment running in a JavaScript host (browser or Node.js).
+   */
+  data object Wasm : PlatformType() {
+    override val name get() = "Wasm"
+  }
+
+  /**
    * Represents a generic category for native platforms, serving as a base class for specific
    * native operating systems.
    */
@@ -88,6 +95,13 @@ sealed class PlatformType {
      */
     data object Linux : Native() {
       override val name get() = "Linux"
+    }
+
+    /**
+     * Represents the Windows operating system.
+     */
+    data object Windows : Native() {
+      override val name get() = "Windows"
     }
   }
 }

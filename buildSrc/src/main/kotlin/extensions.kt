@@ -18,11 +18,8 @@
 @file:Suppress("Filename")
 
 import build.CIPlatform
-import org.gradle.api.NamedDomainObjectContainer
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
-import java.util.*
 
 val Project.gitBranchName: String
   get() = CIPlatform.detect()?.getBranchName() ?: exec(
@@ -49,10 +46,14 @@ fun Project.exec(command: String) = external.CommandLine(this).execute(command).
  */
 @Suppress("NOTHING_TO_INLINE")
 inline fun KotlinMultiplatformExtension.appleTargetsWithFramework(baseName: String) {
-  val iosTargets = listOf(iosX64(), iosArm64())
-  val macosTargets = listOf(macosX64(), macosArm64())
-  val tvosTargets = listOf(tvosX64(), tvosArm64())
-  val watchosTargets = listOf(watchosX64(), watchosArm64(), watchosArm32())
+  val iosTargets = listOf(iosArm64(), iosSimulatorArm64())
+  val macosTargets = listOf(macosArm64())
+  val tvosTargets = listOf(tvosArm64(), tvosSimulatorArm64())
+  val watchosTargets = listOf(
+    watchosArm64(),
+    watchosDeviceArm64(),
+    watchosSimulatorArm64(),
+  )
   val targets = iosTargets + macosTargets + tvosTargets + watchosTargets
   targets.forEach { target ->
     target.binaries.framework {
@@ -61,13 +62,3 @@ inline fun KotlinMultiplatformExtension.appleTargetsWithFramework(baseName: Stri
     }
   }
 }
-
-/**
- * Returns a copy of this string having its first letter title-cased using the rules of the default
- * locale, or the original string if it's empty or already starts with a title case letter.
- */
-fun String.capitalize() =
-  replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
-
-inline val NamedDomainObjectContainer<KotlinSourceSet>.androidUnitTest
-  get(): KotlinSourceSet = getByName("androidUnitTest")

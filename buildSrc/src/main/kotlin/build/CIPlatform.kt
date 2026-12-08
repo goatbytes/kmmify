@@ -107,7 +107,7 @@ enum class CIPlatform(
      *
      * @return The detected [CIPlatform] or `null` if the platform is not recognized.
      */
-    fun detect(): CIPlatform? = values().firstOrNull { System.getenv(it.detectionVar) != null }
+    fun detect(): CIPlatform? = entries.firstOrNull { System.getenv(it.detectionVar) != null }
   }
 
   /**

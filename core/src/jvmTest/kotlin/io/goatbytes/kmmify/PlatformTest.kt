@@ -17,13 +17,13 @@
 
 package io.goatbytes.kmmify
 
-import org.junit.Assert.assertEquals
-import org.junit.Test
+import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class PlatformTest {
 
   @Test
-  fun `test platform type is android`() {
-    assertEquals(Platform().type(), PlatformType.JVM)
+  fun platformTypeIsJVM() {
+    assertEquals(PlatformType.JVM, Platform().type())
   }
 }

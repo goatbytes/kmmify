@@ -17,13 +17,4 @@
 
 package io.goatbytes.kmmify
 
-/**
- * Provides a common interface to interact with platform-specific features.
- */
-actual class Platform actual constructor() {
-  /**
-   * Retrieves the type of the platform on which the application is running.
-   * @return The enum value representing the platform type.
-   */
-  actual fun type(): PlatformType = PlatformType.JVM
-}
+internal actual fun currentPlatformType(): PlatformType = PlatformType.JVM

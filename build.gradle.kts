@@ -21,8 +21,10 @@ import io.gitlab.arturbosch.detekt.DetektCreateBaselineTask
 BuildConfig.initialize(project)
 
 plugins {
-  alias(libs.plugins.android.library).apply(false)
+  alias(libs.plugins.android.kmp.library).apply(false)
   alias(libs.plugins.kotlin.multiplatform).apply(false)
+  alias(libs.plugins.dokka).apply(false)
+  alias(libs.plugins.kover).apply(false)
   alias(libs.plugins.detekt)
 }
 
@@ -55,12 +57,12 @@ tasks.withType<Detekt>().configureEach {
   }
 }
 
-val detektAll by tasks.registering(Detekt::class) {
+tasks.register<Detekt>("detektAll") {
   description = "Run detekt analysis on entire project"
   parallel = true
   buildUponDefaultConfig = true
   config.setFrom(BuildConfig.Detekt.CONFIG)
   setSource(files(projectDir))
   include("**/*.kt", "**/*.kts")
-  exclude("resources/", "*/build/*")
+  exclude("resources/", "**/build/**")
 }

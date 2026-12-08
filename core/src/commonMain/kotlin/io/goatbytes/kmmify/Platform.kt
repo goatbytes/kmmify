@@ -18,12 +18,17 @@
 package io.goatbytes.kmmify
 
 /**
- * Provides a common interface to interact with platform-specific features.
+ * Provides information about the platform on which the library is running.
  */
-expect class Platform() {
+class Platform {
   /**
    * Retrieves the type of the platform on which the application is running.
-   * @return The enum value representing the platform type.
+   * @return The [PlatformType] of the current platform.
    */
-  fun type(): PlatformType
+  fun type(): PlatformType = currentPlatformType()
 }
+
+/**
+ * Resolves the [PlatformType] for the current compilation target.
+ */
+internal expect fun currentPlatformType(): PlatformType

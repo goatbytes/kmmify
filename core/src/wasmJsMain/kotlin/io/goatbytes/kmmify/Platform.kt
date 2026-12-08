@@ -17,13 +17,4 @@
 
 package io.goatbytes.kmmify
 
-import org.junit.Assert.assertEquals
-import org.junit.Test
-
-class PlatformTest {
-
-  @Test
-  fun `test platform type is android`() {
-    assertEquals(Platform().type(), PlatformType.Android)
-  }
-}
+internal actual fun currentPlatformType(): PlatformType = PlatformType.Wasm
